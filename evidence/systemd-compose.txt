@@ -29,3 +29,10 @@ redis    1   999  1411  1384  2   20:36  ?    00:00:00  redis-server *:6379
 
 $ docker compose exec -T app getent hosts redis
 172.20.0.2      redis
+
+$ docker compose exec -T redis redis-cli ping
+NOAUTH Authentication required.
+
+$ docker compose port app 8004
+127.0.0.1:8004
+Порт Redis не опубликован.
