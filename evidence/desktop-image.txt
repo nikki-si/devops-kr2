@@ -1,0 +1,16 @@
+$ docker run --rm kr2-app:1.0 id
+uid=999(app) gid=999(app) groups=999(app)
+$ docker image inspect kr2-app:1.0 (Config.Cmd)
+["gunicorn","--bind","0.0.0.0:8004","--access-logfile","-","app:app"]
+$ curl http://127.0.0.1:18004/health (проверочный проброс)
+curl: (52) Empty reply from server
+ok
+$ time docker stop devops-kr2-imagecheck
+devops-kr2-imagecheck
+
+real	0m0.493s
+user	0m0.018s
+sys	0m0.015s
+WARNING: This output is designed for human readability. For machine-readable output, please use --format.
+IMAGE         ID             DISK USAGE   CONTENT SIZE   EXTRA
+kr2-app:1.0   ab34e13fac84        162MB             0B   U
