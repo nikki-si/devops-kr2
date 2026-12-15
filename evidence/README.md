@@ -9,4 +9,6 @@
 - [Проверка HTTPS и заголовков](desktop-https.txt)
 - [Права файлов и отсутствие секрета](desktop-security.txt)
 
+На изолированном сервере Ubuntu с systemd и отдельным Docker Engine дополнительно подтверждены [состояние Compose](systemd-compose.txt), [сохранение данных Redis](systemd-persistence.txt), [HTTPS с точной конфигурацией Nginx](systemd-https.txt) и [аудит с кодом 0 и неизменившиеся правила UFW](systemd-audit.txt).
+
 [Открытый Pull Request](https://github.com/nikki-si/devops-kr2/pull/1).

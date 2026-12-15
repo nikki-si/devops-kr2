@@ -1,0 +1,40 @@
+$ curl -I http://kv.devops.local/
+HTTP/1.1 301 Moved Permanently
+Server: nginx/1.24.0 (Ubuntu)
+Date: Tue, 15 Dec 2026 20:37:05 GMT
+Content-Type: text/html
+Content-Length: 178
+Connection: keep-alive
+Location: https://kv.devops.local/
+
+
+$ curl --cacert kr2.crt https://kv.devops.local/
+KR2 | Vasilevskaya | container 1fff38bfb10b | hits: 3
+
+$ curl --cacert kr2.crt https://kv.devops.local/whoami
+scheme: https
+client: 172.17.0.1
+host: kv.devops.local
+
+$ curl --cacert devops.crt -I https://devops.local/
+HTTP/1.1 200 OK
+Server: nginx/1.24.0 (Ubuntu)
+Date: Tue, 15 Dec 2026 20:37:05 GMT
+Content-Type: text/html
+Content-Length: 443
+Last-Modified: Tue, 15 Dec 2026 20:24:19 GMT
+Connection: keep-alive
+ETag: "6b21a1f3-1bb"
+Accept-Ranges: bytes
+
+
+$ curl --cacert devops.crt https://devops.local/app/
+Hello from Docker! Visits: 1
+
+$ openssl s_client -connect kv.devops.local:443 -servername kv.devops.local
+subject=CN=kv.devops.local
+X509v3 Subject Alternative Name:
+    DNS:kv.devops.local
+
+$ curl http://kv.devops.local:8004/health (прямое обращение)
+curl: (7) Failed to connect to kv.devops.local port 8004 after 0 ms: Couldn't connect to server

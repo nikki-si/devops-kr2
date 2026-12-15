@@ -1,0 +1,31 @@
+ Network kr2_backend Creating
+ Volume kr2_redis_data Creating
+ Volume kr2_redis_data Created
+ Network kr2_backend Created
+ Container kr2-redis-1 Creating
+ Container kr2-redis-1 Created
+ Container kr2-app-1 Creating
+ Container kr2-app-1 Created
+ Container kr2-redis-1 Starting
+ Container kr2-redis-1 Started
+ Container kr2-redis-1 Waiting
+ Container kr2-redis-1 Healthy
+ Container kr2-app-1 Starting
+ Container kr2-app-1 Started
+ Container kr2-redis-1 Waiting
+ Container kr2-app-1 Waiting
+ Container kr2-redis-1 Healthy
+ Container kr2-app-1 Healthy
+$ docker compose ps
+NAME          IMAGE            COMMAND                  SERVICE   CREATED          STATUS                   PORTS
+kr2-app-1     kr2-app:1.0      "gunicorn --bind 0.0…"   app       13 seconds ago   Up Less than a second    127.0.0.1:8004->8004/tcp
+kr2-redis-1   redis:7-alpine   "docker-entrypoint.s…"   redis     14 seconds ago   Up 6 seconds (healthy)   6379/tcp
+
+$ docker compose top
+SERVICE  #   UID  PID   PPID  C   STIME  TTY  TIME      CMD
+app      1   999  1529  1505  19  20:36  ?    00:00:00  /usr/local/bin/python3.12 /usr/local/bin/gunicorn --bind 0.0.0.0:8004 --access-logfile - app:app
+app      1   999  1569  1529  56  20:36  ?    00:00:00  /usr/local/bin/python3.12 /usr/local/bin/gunicorn --bind 0.0.0.0:8004 --access-logfile - app:app
+redis    1   999  1411  1384  2   20:36  ?    00:00:00  redis-server *:6379
+
+$ docker compose exec -T app getent hosts redis
+172.20.0.2      redis
