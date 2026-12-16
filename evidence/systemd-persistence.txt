@@ -1,0 +1,35 @@
+$ curl http://127.0.0.1:8004/
+KR2 | Vasilevskaya | container 07f4d85e8a3d | hits: 1
+
+$ docker compose down
+ Container kr2-app-1 Stopping
+ Container kr2-app-1 Stopped
+ Container kr2-app-1 Removing
+ Container kr2-app-1 Removed
+ Container kr2-redis-1 Stopping
+ Container kr2-redis-1 Stopped
+ Container kr2-redis-1 Removing
+ Container kr2-redis-1 Removed
+ Network kr2_backend Removing
+ Network kr2_backend Removed
+DRIVER    VOLUME NAME
+local     kr2_redis_data
+ Network kr2_backend Creating
+ Network kr2_backend Created
+ Container kr2-redis-1 Creating
+ Container kr2-redis-1 Created
+ Container kr2-app-1 Creating
+ Container kr2-app-1 Created
+ Container kr2-redis-1 Starting
+ Container kr2-redis-1 Started
+ Container kr2-redis-1 Waiting
+ Container kr2-redis-1 Healthy
+ Container kr2-app-1 Starting
+ Container kr2-app-1 Started
+ Container kr2-redis-1 Waiting
+ Container kr2-app-1 Waiting
+ Container kr2-redis-1 Healthy
+ Container kr2-app-1 Healthy
+
+$ curl http://127.0.0.1:8004/
+KR2 | Vasilevskaya | container 1fff38bfb10b | hits: 2

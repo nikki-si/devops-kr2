@@ -1,0 +1,36 @@
+$ curl --cacert kr2.crt https://kv.devops.local/
+KR2 | Vasilevskaya | container 2779258ea957 | hits: 1
+
+$ docker compose down
+ Container kr2check-app-1 Stopping
+ Container kr2check-app-1 Stopped
+ Container kr2check-app-1 Removing
+ Container kr2check-app-1 Removed
+ Container kr2check-redis-1 Stopping
+ Container kr2check-redis-1 Stopped
+ Container kr2check-redis-1 Removing
+ Container kr2check-redis-1 Removed
+ Network kr2check_backend Removing
+ Network kr2check_backend Removed
+DRIVER    VOLUME NAME
+local     kr2check_redis_data
+ Network kr2check_backend Creating
+ Network kr2check_backend Created
+ Container kr2check-redis-1 Creating
+ Container kr2check-redis-1 Created
+ Container kr2check-app-1 Creating
+ Container kr2check-app-1 Created
+ Container kr2check-redis-1 Starting
+ Container kr2check-redis-1 Started
+ Container kr2check-redis-1 Waiting
+ Container kr2check-redis-1 Healthy
+ Container kr2check-app-1 Starting
+ Container kr2check-app-1 Started
+ Container kr2check-redis-1 Waiting
+ Container kr2check-app-1 Waiting
+ Container kr2check-redis-1 Healthy
+ Container kr2check-app-1 Healthy
+2026/12/15 20:23:45 [notice] 38#38: signal process started
+
+$ curl --cacert kr2.crt https://kv.devops.local/
+KR2 | Vasilevskaya | container 9d937821a761 | hits: 2

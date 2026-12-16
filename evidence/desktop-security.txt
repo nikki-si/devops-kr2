@@ -1,0 +1,14 @@
+$ git ls-files .env
+(пустой вывод)
+
+$ git check-ignore .env
+.env
+
+$ stat -f %Lp redis.env; stat -f %Lp kr2.key
+600 redis.env
+600 nginx/kr2.key
+Действующий пароль в отслеживаемых файлах отсутствует.
+
+$ docker port kr2check-app-1; docker port kr2check-redis-1
+(пустой вывод)
+Прямое обращение к порту 8004 на macOS не прошло.

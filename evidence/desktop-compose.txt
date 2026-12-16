@@ -1,0 +1,20 @@
+$ docker compose ps
+NAME               IMAGE            COMMAND                  SERVICE   CREATED              STATUS                        PORTS
+kr2check-app-1     kr2-app:1.0      "gunicorn --bind 0.0…"   app       About a minute ago   Up About a minute             8004/tcp
+kr2check-redis-1   redis:7-alpine   "docker-entrypoint.s…"   redis     About a minute ago   Up About a minute (healthy)   6379/tcp
+
+$ docker compose top
+SERVICE  #   UID  PID   PPID  C   STIME  TTY  TIME      CMD
+app      1   999  2440  2417  1   20:22  ?    00:00:00  /usr/local/bin/python3.12 /usr/local/bin/gunicorn --bind 0.0.0.0:8004 --access-logfile - app:app
+app      1   999  2466  2440  3   20:22  ?    00:00:02  /usr/local/bin/python3.12 /usr/local/bin/gunicorn --bind 0.0.0.0:8004 --access-logfile - app:app
+redis    1   999  2278  2242  1   20:22  ?    00:00:01  redis-server *:6379
+
+$ docker compose exec -T app getent hosts redis
+172.18.0.2      redis
+
+$ docker compose exec -T redis redis-cli ping
+NOAUTH Authentication required.
+
+
+$ docker run --rm --user root kr2-app:1.0 find / -xdev -name .env
+(пустой вывод)

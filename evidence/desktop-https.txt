@@ -1,0 +1,34 @@
+$ curl -I http://kv.devops.local/
+HTTP/1.1 301 Moved Permanently
+Server: nginx/1.27.5
+Date: Tue, 15 Dec 2026 20:23:45 GMT
+Content-Type: text/html
+Content-Length: 169
+Connection: keep-alive
+Location: https://kv.devops.local/
+
+
+$ curl --cacert kr2.crt https://kv.devops.local/whoami
+scheme: https
+client: 172.19.0.1
+host: kv.devops.local
+
+$ curl --cacert devops.crt -I https://devops.local/
+HTTP/1.1 200 OK
+Server: nginx/1.27.5
+Date: Tue, 15 Dec 2026 20:23:45 GMT
+Content-Type: text/html
+Content-Length: 443
+Last-Modified: Tue, 15 Dec 2026 20:13:17 GMT
+Connection: keep-alive
+ETag: "6b219f5d-1bb"
+Accept-Ranges: bytes
+
+
+$ curl --cacert devops.crt https://devops.local/app/
+Hello from Docker! Visits: 1
+
+$ openssl x509 -in kr2.crt -noout -subject -ext subjectAltName
+subject=CN=kv.devops.local
+X509v3 Subject Alternative Name:
+    DNS:kv.devops.local
